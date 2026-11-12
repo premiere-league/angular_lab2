@@ -1,0 +1,33 @@
+<div class="card" style="max-width: 28rem">
+  <div class="card-body">
+    <h5 class="card-title">Choisir un pays et une monnaie</h5>
+
+    <label for="country" class="form-label">Pays</label>
+    <select
+      id="country"
+      class="form-select mb-3"
+      [ngModel]="selectedCountry()"
+      (ngModelChange)="selectedCountry.set($event)"
+    >
+      @for (country of countries; track country.name) {
+        <option [value]="country.name">{{ country.name }}</option>
+      }
+    </select>
+
+    <label for="currency" class="form-label">Monnaie</label>
+    <select
+      id="currency"
+      class="form-select mb-3"
+      [ngModel]="selectedCurrency()"
+      (ngModelChange)="selectedCurrency.set($event)"
+    >
+      @for (currency of currencies(); track currency) {
+        <option [value]="currency">{{ currency }}</option>
+      }
+    </select>
+
+    <div class="alert alert-info mb-0">
+      {{ selectedCountry() }} — {{ selectedCurrency() }}
+    </div>
+  </div>
+</div>

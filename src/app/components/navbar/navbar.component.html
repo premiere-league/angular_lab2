@@ -2,7 +2,7 @@
   <div class="container-fluid">
     <a class="navbar-brand" [routerLink]="['']" [routerLinkActiveOptions]="{ exact: true }"
       routerLinkActive="active text-primary">cvStartingAdvProject</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="['']navbarNavAltMarkup"
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
       aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -12,6 +12,9 @@
           routerLinkActive="active text-primary">Home</a>
         <a class="nav-link" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="['cv']"
           routerLinkActive="active text-primary">Cv</a>
+        <a class="nav-link" [routerLink]="['cv/master']" routerLinkActive="active text-primary">Master</a>
+        <a class="nav-link" [routerLink]="['tp2/currency']" routerLinkActive="active text-primary">Currency</a>
+        <a class="nav-link" [routerLink]="['tp2/filter']" routerLinkActive="active text-primary">Filter</a>
         @if (authService.isAuthenticated()) {
         <a class="nav-link" [routerLink]="['cv/add']" routerLinkActive="active text-primary">Add Cv</a>
         }

@@ -1,3 +1,29 @@
-<form [formGroup]="form">
-  <input type="text" class="form-control" formControlName="search" />
-</form>
+<div class="position-relative mb-3">
+  <label for="cv-search" class="form-label">Rechercher un cv par nom</label>
+  <input
+    id="cv-search"
+    type="search"
+    autocomplete="off"
+    class="form-control"
+    placeholder="Tapez au moins un caractère..."
+    [(ngModel)]="search"
+  />
+  @if (cvs(); as cvs) {
+    <ul class="list-group position-absolute w-100 shadow suggestions">
+      @for (cv of cvs; track cv.id) {
+        <li>
+          <button
+            type="button"
+            class="list-group-item list-group-item-action"
+            (click)="select(cv)"
+          >
+            {{ cv.firstname }} {{ cv.name }}
+            <small class="text-muted">— {{ cv.job }}</small>
+          </button>
+        </li>
+      } @empty {
+        <li class="list-group-item text-muted">Aucun cv trouvé</li>
+      }
+    </ul>
+  }
+</div>

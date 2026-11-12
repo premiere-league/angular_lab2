@@ -1,18 +1,34 @@
 <div class="row">
-  <div class="col">
+  <div class="col-md-6 mb-3">
     <ol class="list-group">
       @for (todo of todos; track todo) {
-        <li class="list-group-item">
-          {{todo.name}} : {{todo.content}}
-          <i (click)="deleteTodo(todo)" class="fa fa-trash" aria-hidden="true"></i>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ todo.name }} : {{ todo.content }}</span>
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-danger"
+            aria-label="Supprimer"
+            (click)="deleteTodo(todo)"
+          >
+            <i class="fa fa-trash" aria-hidden="true"></i>
+          </button>
         </li>
+      } @empty {
+        <li class="list-group-item text-muted">Rien à faire pour le moment 🎉</li>
       }
     </ol>
   </div>
-  <div class="col">
-    name: <input [(ngModel)]="todo.name" type="text" class="form-control">
-    content: <input [(ngModel)]="todo.content" type="text" class="form-control">
-    <button (click)="addTodo()" [disabled]="!todo.name.trim() || !todo.content.trim()"
-    class="btn btn-primary m-2">add</button>
+  <div class="col-md-6">
+    <label for="todo-name" class="form-label">name</label>
+    <input id="todo-name" [(ngModel)]="todo.name" type="text" class="form-control" />
+    <label for="todo-content" class="form-label mt-2">content</label>
+    <input id="todo-content" [(ngModel)]="todo.content" type="text" class="form-control" />
+    <button
+      (click)="addTodo()"
+      [disabled]="!todo.name.trim() || !todo.content.trim()"
+      class="btn btn-primary mt-3"
+    >
+      add
+    </button>
   </div>
 </div>

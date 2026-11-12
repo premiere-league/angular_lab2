@@ -1,0 +1,49 @@
+<div class="row g-2 mb-3">
+  <div class="col-md-6">
+    <label for="filter" class="form-label">Filtrer par nom</label>
+    <input
+      id="filter"
+      type="search"
+      class="form-control"
+      placeholder="ex : phone"
+      [ngModel]="filter()"
+      (ngModelChange)="filter.set($event)"
+    />
+  </div>
+  <div class="col-md-6">
+    <label for="category" class="form-label">Catégorie</label>
+    <select
+      id="category"
+      class="form-select"
+      [ngModel]="category()"
+      (ngModelChange)="category.set($event)"
+    >
+      <option [value]="ALL">Toutes les catégories</option>
+      @for (c of categories(); track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="text-center my-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+} @else {
+  <p class="text-muted">{{ filteredProducts().length }} produit(s)</p>
+  <ul class="list-group">
+    @for (p of filteredProducts(); track p.id) {
+      <li class="list-group-item d-flex align-items-center gap-3">
+        <img [src]="p.thumbnail" [alt]="p.title" width="48" height="48" loading="lazy" />
+        <span class="flex-grow-1">{{ p.title }}</span>
+        <span class="badge text-bg-secondary">{{ p.category }}</span>
+        <span>{{ p.price | currency }}</span>
+      </li>
+    } @empty {
+      <li class="list-group-item text-muted">Aucun produit ne correspond.</li>
+    }
+  </ul>
+}

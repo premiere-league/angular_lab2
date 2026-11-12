@@ -3,10 +3,27 @@
     <div class="alert alert-warning">
       {{ date | date : "full" | uppercase }}
     </div>
+    <app-autocomplete></app-autocomplete>
     <app-list [cvs]="cvs()"></app-list>
   </div>
   <div class="col">
     <app-cv-card [cv]="selectedCv()"></app-cv-card>
   </div>
 </div>
-<app-embauche></app-embauche>
+
+<!--
+  Le composant embauche est en bas de page et n'est utile qu'une fois vu :
+  - on viewport : chargé/affiché seulement quand l'utilisateur arrive sur sa zone
+  - prefetch on idle : le code est téléchargé dès que le navigateur est inactif,
+    l'affichage est donc quasi instantané au scroll.
+-->
+@defer (on viewport; prefetch on idle) {
+  <app-embauche></app-embauche>
+} @placeholder (minimum 300ms) {
+  <div class="alert alert-light mt-2">Les cvs pré embauchés s'afficheront ici.</div>
+} @loading (after 100ms; minimum 500ms) {
+  <div class="text-center my-3">
+    <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+    Chargement des cvs pré embauchés...
+  </div>
+}

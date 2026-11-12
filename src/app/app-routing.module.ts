@@ -1,7 +1,6 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Route } from "@angular/router";
-import { TodoComponent } from "./todo/todo/todo.component";
-import { MiniWordComponent } from "./directives/mini-word/mini-word.component";
+import { SelectivePreloadingStrategy } from "./core/selective-preloading.strategy";
 import { ColorComponent } from "./components/color/color.component";
 import { FrontComponent } from "./templates/front/front.component";
 import { AdminComponent } from "./templates/admin/admin.component";
@@ -20,13 +19,35 @@ const routes: Route[] = [
   { path: "login", component: LoginComponent },
   { path: "rh", component: RhComponent },
   { path: "cv", component: CvComponent },
+  {
+    // Plus spécifique que cv/:id : doit être déclarée avant.
+    // Consultée juste après /cv => préchargée en arrière-plan.
+    path: "cv/master",
+    loadComponent: () =>
+      import("./cv/master-details-cv/master-details-cv.component").then(
+        (m) => m.MasterDetailsCvComponent
+      ),
+    data: { preload: true },
+    children: [{ path: ":id", component: DetailsCvComponent }],
+  },
   { path: "cv/add", component: AddCvComponent, canActivate: [AuthGuard] },
   { path: "cv/:id", component: DetailsCvComponent },
   {
     path: "", component: FrontComponent,
     children: [
-      { path: "todo", component: TodoComponent },
-      { path: "word", component: MiniWordComponent },
+      {
+        path: "todo",
+        loadComponent: () =>
+          import("./todo/todo/todo.component").then((m) => m.TodoComponent),
+        data: { preload: true },
+      },
+      {
+        path: "word",
+        loadComponent: () =>
+          import("./directives/mini-word/mini-word.component").then(
+            (m) => m.MiniWordComponent
+          ),
+      },
     ],
   },
   { path: "rainbow", component: RainbowComponent },
@@ -38,11 +59,27 @@ const routes: Route[] = [
       { path: "color", component: ColorComponent }
     ],
   },
+  {
+    path: "tp2/currency",
+    loadComponent: () =>
+      import("./tp2/currency-selector/currency-selector.component").then(
+        (m) => m.CurrencySelectorComponent
+      ),
+  },
+  {
+    path: "tp2/filter",
+    loadComponent: () =>
+      import("./tp2/product-filter/product-filter.component").then(
+        (m) => m.ProductFilterComponent
+      ),
+  },
   { path: "**", component: NF404Component },
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, {
+      preloadingStrategy: SelectivePreloadingStrategy,
+    })],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}
