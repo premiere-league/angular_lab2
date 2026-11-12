@@ -1,18 +1,59 @@
-<ng-container
-  *ngIf="(products$ | async) as productsList, else loading"
->
-<button class="btn btn-primary"> More Products</button>
-<div class="alert alert-warning">
-  Product Number: {{productsList?.length}}
-</div>
-<div class="row">
-  <div class="col-4" *ngFor="let product of productsList">
-    <img class="rounded-circle" src="{{product.thumbnail}}" width="150px" height="150px">
-    {{product.title}}
+@if (products$ | async; as productsList) {
+  <div class="d-flex flex-wrap align-items-center gap-3 my-3">
+    <span class="badge text-bg-info fs-6">
+      {{ productsList.length }} / {{ total$ | async }} produits
+    </span>
   </div>
-</div>
-</ng-container>
 
-<ng-template #loading>
-  Loading...
-</ng-template>
+  <div class="row g-3">
+    @for (product of productsList; track product.id) {
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card h-100 text-center shadow-sm">
+          <img
+            class="card-img-top rounded-circle mx-auto mt-3"
+            [src]="product.thumbnail"
+            [alt]="product.title"
+            width="120"
+            height="120"
+            loading="lazy"
+          />
+          <div class="card-body">
+            <h6 class="card-title">{{ product.title }}</h6>
+            <p class="card-text text-muted small mb-0">
+              {{ product.price | currency }}
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (!productsList.length && (loading$ | async)) {
+    <div class="text-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+    </div>
+  }
+
+  <div class="text-center my-4">
+    @if (hasMore$ | async) {
+      <button
+        class="btn btn-primary"
+        [disabled]="loading$ | async"
+        (click)="loadMore(productsList.length)"
+      >
+        @if (loading$ | async) {
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          Chargement...
+        } @else {
+          Plus de produits
+        }
+      </button>
+    } @else {
+      <div class="alert alert-success d-inline-block">
+        Tous les produits ont été chargés.
+      </div>
+    }
+  </div>
+}

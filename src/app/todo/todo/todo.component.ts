@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Todo } from '../model/todo';
 import { TodoService } from '../service/todo.service';
 
 @Component({
+  standalone: true,
+  imports: [FormsModule],
   selector: 'app-todo',
   templateUrl: './todo.component.html',
   styleUrls: ['./todo.component.css'],

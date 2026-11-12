@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-center" *ngIf="cv$ | async as cv">
+<div class="d-flex justify-content-center" *ngIf="cv$ | async as cv; else loading">
   <div class="col-lg-8 push-lg-4">
     <div class="tab-content p-b-3">
       <div class="tab-pane active" id="profile">
@@ -43,3 +43,11 @@
     </div>
   </div>
 </div>
+
+<ng-template #loading>
+  <div class="text-center my-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+</ng-template>

@@ -1,10 +1,25 @@
 import { Component } from "@angular/core";
+import { AsyncPipe, DatePipe, UpperCasePipe } from "@angular/common";
+import { ListComponent } from "../list/list.component";
+import { CvCardComponent } from "../cv-card/cv-card.component";
+import { EmbaucheComponent } from "../embauche/embauche.component";
+import { AutocompleteComponent } from "../autocomplete/autocomplete.component";
 import { Cv } from "../model/cv";
 import { LoggerService } from "../../services/logger.service";
 import { ToastrService } from "ngx-toastr";
 import { CvService } from "../services/cv.service";
 import { Observable, catchError, of, shareReplay, startWith } from "rxjs";
 @Component({
+  standalone: true,
+  imports: [
+    AsyncPipe,
+    DatePipe,
+    UpperCasePipe,
+    ListComponent,
+    CvCardComponent,
+    AutocompleteComponent,
+    EmbaucheComponent, // chargé en différé via @defer (voir le template)
+  ],
   selector: "app-cv",
   templateUrl: "./cv.component.html",
   styleUrls: ["./cv.component.css"],

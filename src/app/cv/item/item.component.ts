@@ -1,9 +1,13 @@
-import { Component, Input, Output, EventEmitter } from "@angular/core";
+import { Component, Input } from "@angular/core";
+import { NgStyle } from "@angular/common";
 import { Cv } from "../model/cv";
 import { CvService } from "../services/cv.service";
+import { DefaultImagePipe } from "../pipes/default-image.pipe";
 
 @Component({
   selector: "app-item",
+  standalone: true,
+  imports: [NgStyle, DefaultImagePipe],
   templateUrl: "./item.component.html",
   styleUrls: ["./item.component.css"],
 })

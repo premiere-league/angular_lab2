@@ -1,0 +1,7 @@
+.item {
+  cursor: pointer;
+}
+.item:hover span,
+.item:focus-visible span {
+  text-decoration: underline;
+}

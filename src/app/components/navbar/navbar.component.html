@@ -11,7 +11,7 @@
       class="navbar-toggler"
       type="button"
       data-bs-toggle="collapse"
-      data-bs-target="['']navbarNavAltMarkup"
+      data-bs-target="#navbarNavAltMarkup"
       aria-controls="navbarNavAltMarkup"
       aria-expanded="false"
       aria-label="Toggle navigation"
@@ -34,6 +34,18 @@
           [routerLink]="['cv']"
           routerLinkActive="active text-primary"
           >Cv</a
+        >
+        <a
+          class="nav-link"
+          [routerLink]="['cv/master']"
+          routerLinkActive="active text-primary"
+          >Master</a
+        >
+        <a
+          class="nav-link"
+          [routerLink]="['products']"
+          routerLinkActive="active text-primary"
+          >Products</a
         >
         <a
           *ngIf="authService.isAuthenticated()"
@@ -82,6 +94,8 @@
         <a
           *ngIf="authService.isAuthenticated()"
           class="nav-link"
+          role="button"
+          style="cursor: pointer"
           (click)="logout()"
           >Logout</a
         >
