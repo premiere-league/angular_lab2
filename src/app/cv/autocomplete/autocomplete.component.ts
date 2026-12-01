@@ -36,7 +36,7 @@ export class AutocompleteComponent {
       distinctUntilChanged(),
       switchMap((name) =>
         name
-          ? this.cvService.selectByName(name).pipe(catchError(() => of([] as Cv[])))
+          ? this.cvService.selectByName(name).pipe(catchError(() => of([])))
           : of(null)
       )
     ),

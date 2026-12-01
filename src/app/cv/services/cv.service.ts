@@ -57,10 +57,10 @@ export class CvService {
     return false;
   }
 
-  selectByName(name: string) {
+  selectByName(name: string): Observable<Cv[]> {
     const search = `{"where":{"name":{"like":"%${name}%"}}}`;
     const params = new HttpParams().set("filter", search);
-    return this.http.get<any>(API.cv, { params });
+    return this.http.get<Cv[]>(API.cv, { params });
   }
 
   selectByProperty(property: string, value: string) {

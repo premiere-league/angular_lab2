@@ -6,10 +6,11 @@
   (keydown.enter)="onSelectCv()"
 >
   <img
-    [ngStyle]="{ width: size + 'px', height: size + 'px' }"
+    [style.width.px]="size()"
+    [style.height.px]="size()"
     class="rounded-circle object-fit-cover"
-    src="assets/images/{{ cv.path | defaultImage }}"
-    alt="{{ cv.name }}"
+    src="assets/images/{{ cv().path | defaultImage }}"
+    alt="{{ cv().name }}"
   />
-  <span>{{ cv.firstname }} {{ cv.name }}</span>
+  <span>{{ cv().firstname }} {{ cv().name }}</span>
 </div>

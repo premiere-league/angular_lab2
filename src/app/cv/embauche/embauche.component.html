@@ -1,9 +1,9 @@
 <div class="alert alert-secondary mt-2">
   <h6 class="mb-3">
-    Liste des cv pré embauchés ({{ embauchees.length }})
+    Liste des cv pré embauchés ({{ embauchees().length }})
   </h6>
   <div class="embauchee row">
-    @for (embauchee of embauchees; track embauchee.id) {
+    @for (embauchee of embauchees(); track embauchee.id) {
       <div class="col-4">
         <app-item [size]="150" [cv]="embauchee"></app-item>
       </div>

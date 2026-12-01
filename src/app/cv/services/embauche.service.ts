@@ -1,20 +1,10 @@
-import { Service } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { Cv } from '../model/cv';
 
 @Service()
 export class EmbaucheService {
-  private embauchees: Cv[] = [];
-
-  /**
-   *
-   * Retourne la liste des embauchees
-   *
-   * @returns CV[]
-   *
-   */
-  getEmbauchees(): Cv[] {
-    return this.embauchees;
-  }
+  readonly #embauchees = signal<readonly Cv[]>([]);
+  readonly embauchees = this.#embauchees.asReadonly();
 
   /**
    *
@@ -25,10 +15,11 @@ export class EmbaucheService {
    * @returns boolean
    */
   embauche(cv: Cv): boolean {
-    if (this.embauchees.indexOf(cv) == -1) {
-      this.embauchees.push(cv);
-      return true;
+    if (this.#embauchees().includes(cv)) {
+      return false;
     }
-    return false;
+
+    this.#embauchees.update((embauchees) => [...embauchees, cv]);
+    return true;
   }
 }
