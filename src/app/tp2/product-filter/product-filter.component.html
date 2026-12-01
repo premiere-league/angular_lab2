@@ -6,8 +6,7 @@
       type="search"
       class="form-control"
       placeholder="ex : phone"
-      [ngModel]="filter()"
-      (ngModelChange)="filter.set($event)"
+      [(ngModel)]="filter"
     />
   </div>
   <div class="col-md-6">
@@ -15,8 +14,7 @@
     <select
       id="category"
       class="form-select"
-      [ngModel]="category()"
-      (ngModelChange)="category.set($event)"
+      [(ngModel)]="category"
     >
       <option [value]="ALL">Toutes les catégories</option>
       @for (c of categories(); track c) {

@@ -4,21 +4,19 @@
     <div class="mb-3">
       <label for="price" class="form-label">Prix unitaire HT</label>
 
-      <input id="price" type="number" min="0" class="form-control" [ngModel]="soum_lka3ba()"
-        (ngModelChange)="soum_lka3ba.set(+$event)" />
+      <input id="price" type="number" min="0" class="form-control" [(ngModel)]="soum_lka3ba" />
     </div>
 
   <div class="mb-3">
     <label for="kadech_men_kaaba" class="form-label">Quantité</label>
 
-    <input id="kadech_men_kaaba" type="number" min="1" class="form-control" [ngModel]="kadech_men_kaaba()"
-      (ngModelChange)="kadech_men_kaaba.set(+$event)" />
+    <input id="kadech_men_kaaba" type="number" min="1" class="form-control" [(ngModel)]="kadech_men_kaaba" />
   </div>
 
   <div class="mb-3">
     <label for="tva" class="form-label">TVA (%)</label>
 
-    <input id="tva" type="number" min="0" class="form-control" [ngModel]="tva()" (ngModelChange)="tva.set(+$event)" />
+    <input id="tva" type="number" min="0" class="form-control" [(ngModel)]="tva" />
   </div>
 
   <hr />

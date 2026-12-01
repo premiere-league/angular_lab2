@@ -6,8 +6,7 @@
     <select
       id="country"
       class="form-select mb-3"
-      [ngModel]="selectedCountry()"
-      (ngModelChange)="selectedCountry.set($event)"
+      [(ngModel)]="selectedCountry"
     >
       @for (country of countries; track country.name) {
         <option [value]="country.name">{{ country.name }}</option>
@@ -18,8 +17,7 @@
     <select
       id="currency"
       class="form-select mb-3"
-      [ngModel]="selectedCurrency()"
-      (ngModelChange)="selectedCurrency.set($event)"
+      [(ngModel)]="selectedCurrency"
     >
       @for (currency of currencies(); track currency) {
         <option [value]="currency">{{ currency }}</option>
