@@ -1,21 +1,11 @@
 <div class="row g-2 mb-3">
   <div class="col-md-6">
     <label for="filter" class="form-label">Filtrer par nom</label>
-    <input
-      id="filter"
-      type="search"
-      class="form-control"
-      placeholder="ex : phone"
-      [(ngModel)]="filter"
-    />
+    <input id="filter" type="search" class="form-control" placeholder="ex : phone" [(ngModel)]="filter" />
   </div>
   <div class="col-md-6">
     <label for="category" class="form-label">Catégorie</label>
-    <select
-      id="category"
-      class="form-select"
-      [(ngModel)]="category"
-    >
+    <select id="category" class="form-select" [(ngModel)]="category">
       <option [value]="ALL">Toutes les catégories</option>
       @for (c of categories(); track c) {
         <option [value]="c">{{ c }}</option>
@@ -24,11 +14,18 @@
   </div>
 </div>
 
-@if (loading()) {
+@if (productsResource.isLoading()) {
   <div class="text-center my-4">
     <div class="spinner-border text-primary" role="status">
       <span class="visually-hidden">Chargement...</span>
     </div>
+  </div>
+} @else if (productsResource.error()) {
+  <div class="alert alert-danger">
+    Impossible de charger les produits.
+    <button class="btn btn-sm btn-outline-danger ms-2" (click)="productsResource.reload()">
+      Réessayer
+    </button>
   </div>
 } @else {
   <p class="text-muted">{{ filteredProducts().length }} produit(s)</p>
