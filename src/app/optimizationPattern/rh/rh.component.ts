@@ -12,16 +12,9 @@ import { UserListComponent } from '../user-list/user-list.component';
 export class RhComponent implements OnInit {
   private userService = inject(UsersService);
 
-  oddUsers: User[];
-  evenUsers: User[];
+  oddUsers: User[] = this.userService.getOddOrEven(true);
+  evenUsers: User[] = this.userService.getOddOrEven();
   chart: any;
-
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {
-    this.oddUsers = this.userService.getOddOrEven(true);
-    this.evenUsers = this.userService.getOddOrEven();
-  }
 
   ngOnInit(): void {
         this.createChart();

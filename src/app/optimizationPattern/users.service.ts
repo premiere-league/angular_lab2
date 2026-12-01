@@ -1,13 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { faker } from '@faker-js/faker';
 export interface User {
   name: string,
   age: number
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class UsersService {
   users: User [] = [];
   constructor() {

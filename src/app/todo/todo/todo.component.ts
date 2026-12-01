@@ -14,14 +14,9 @@ import { FormsModule } from '@angular/forms';
 export class TodoComponent {
   private todoService = inject(TodoService);
 
-  todos: Todo[] = [];
+  todos: Todo[] = this.todoService.getTodos();;
   todo = new Todo();
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {
-    this.todos = this.todoService.getTodos();
-  }
   addTodo() {
     this.todoService.addTodo(this.todo);
     this.todo = new Todo();

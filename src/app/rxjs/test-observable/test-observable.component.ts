@@ -13,9 +13,6 @@ export class TestObservableComponent {
 
   firstObservable$: Observable<number>;
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-
   constructor() {
     this.firstObservable$ = new Observable((observer) => {
       let i = 5;

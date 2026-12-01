@@ -14,9 +14,6 @@ export class HighlightDirective implements OnInit {
   @Input() out = 'red';
   @HostBinding('style.backgroundColor') bgc = this.out;
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {}
   ngOnInit() {
     this.bgc = this.out;
   }

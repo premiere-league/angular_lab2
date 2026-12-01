@@ -1,20 +1,14 @@
-import { Injectable, inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { Todo } from '../model/todo';
 import { LoggerService } from '../../services/logger.service';
 
 let n = 1;
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class TodoService {
   private loggerService = inject(LoggerService);
 
   private todos: Todo[] = [];
-
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {}
 
   /**
    * elle retourne la liste des todos

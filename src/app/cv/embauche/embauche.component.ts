@@ -13,11 +13,6 @@ import { ItemComponent } from '../item/item.component';
 export class EmbaucheComponent {
   private embaucheService = inject(EmbaucheService);
 
-  public embauchees: Cv[] = [];
+  public embauchees: Cv[] = this.embaucheService.getEmbauchees();
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {
-    this.embauchees = this.embaucheService.getEmbauchees();
-  }
 }

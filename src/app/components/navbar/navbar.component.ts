@@ -16,10 +16,6 @@ export class NavbarComponent {
   private router = inject(Router);
   private toastr = inject(ToastrService);
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-
-  constructor() {}
 
   logout() {
     this.authService.logout();

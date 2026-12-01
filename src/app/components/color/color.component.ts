@@ -1,35 +1,21 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
+import { FormsModule } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
 
 @Component({
     selector: "app-color",
     templateUrl: "./color.component.html",
     styleUrls: ["./color.component.css"],
-    changeDetection: ChangeDetectionStrategy.Eager
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [FormsModule]
 })
 export class ColorComponent implements OnInit {
   private activatedRoute = inject(ActivatedRoute);
 
   @Input() defaultColor = "red";
 
-  /**
-   *
-   * The color representing the Div
-   */
   divColor = "";
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-
-  /**
-   * It change the div backgound color
-   *
-   * @param newColor: string
-   */
-
-  constructor() {
-    console.log("In constructor", this.defaultColor);
-  }
 
   ngOnInit(): void {
     console.log("In ngOnInit", this.defaultColor);

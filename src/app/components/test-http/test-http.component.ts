@@ -23,8 +23,6 @@ export class TestHttpComponent {
   todos: TodoModel[] = [];
   todos$: Observable<TodoModel[]>;
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
   constructor() {
     this.todos$ = this.http.get<TodoModel[]>(
       'https://jsonplaceholder.typicode.com/todos'

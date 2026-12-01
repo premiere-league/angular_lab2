@@ -1,4 +1,4 @@
-import { computed, Injectable, inject, signal } from '@angular/core';
+import { computed, inject, signal, Service } from '@angular/core';
 import { CredentialsDto } from '../dto/credentials.dto';
 import { LoginResponseDto } from '../dto/login-response.dto';
 import { HttpClient } from '@angular/common/http';
@@ -10,19 +10,12 @@ export interface AuthUser {
   email: string;
 }
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class AuthService {
   private http = inject(HttpClient);
-  private readonly _user = signal<AuthUser | null>(this.readStoredUser());
-  readonly user = this._user.asReadonly();
-  readonly isAuthenticated = computed(() => this._user() !== null);
-
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-
-  constructor() {}
+  readonly #user = signal<AuthUser | null>(this.readStoredUser());
+  readonly user = this.#user.asReadonly();
+  readonly isAuthenticated = computed(() => this.#user() !== null);
 
   login(credentials: CredentialsDto): Observable<LoginResponseDto> {
     return this.http.post<LoginResponseDto>(API.login, credentials).pipe(
@@ -33,7 +26,7 @@ export class AuthService {
         };
         localStorage.setItem('token', response.id);
         localStorage.setItem('auth-user', JSON.stringify(user));
-        this._user.set(user);
+        this.#user.set(user);
       })
     );
   }
@@ -41,7 +34,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('auth-user');
-    this._user.set(null);
+    this.#user.set(null);
   }
 
   private readStoredUser(): AuthUser | null {
@@ -52,6 +45,7 @@ export class AuthService {
       return null;
     }
 
+    // Bash net2akdou ennou l user msavi bess7i7, bach ma yaamlelnech erreuret btaa type
     try {
       const user: unknown = JSON.parse(rawUser);
       if (
@@ -65,7 +59,7 @@ export class AuthService {
         return user as AuthUser;
       }
     } catch {
-      localStorage.removeItem('auth-user');
+      localStorage.removeItem('auth-user'); // itha JSON ghalet w na7na parsineh
     }
 
     return null;

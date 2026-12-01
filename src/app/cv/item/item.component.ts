@@ -17,10 +17,6 @@ export class ItemComponent {
   @Input({ required: true }) cv!: Cv;
   @Input() size = 50;
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
-  constructor(...args: unknown[]);
-  constructor() {}
-
   onSelectCv() {
     this.cvService.selectCv(this.cv);
   }
