@@ -1,4 +1,5 @@
-@if (cv(); as cv) {
+@if (cvResource.hasValue()) {
+  @let cv = cvResource.value();
   <div class="d-flex justify-content-center">
     <div class="col-lg-8 push-lg-4">
       <div class="tab-content p-b-3">
@@ -46,10 +47,19 @@
       </div>
     </div>
   </div>
-} @else {
+} @else if (cvResource.isLoading()) {
   <div class="text-center my-4">
     <div class="spinner-border text-primary" role="status">
       <span class="visually-hidden">Chargement...</span>
     </div>
   </div>
+} @else if (cvResource.error()) {
+  <div class="alert alert-danger" role="alert">
+    Impossible de charger ce CV.
+    <button type="button" class="btn btn-sm btn-outline-danger ms-2" (click)="cvResource.reload()">
+      Réessayer
+    </button>
+  </div>
+} @else {
+  <div class="alert alert-warning" role="status">Aucun CV sélectionné.</div>
 }

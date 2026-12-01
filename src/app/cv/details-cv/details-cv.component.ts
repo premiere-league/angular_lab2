@@ -26,11 +26,9 @@ export class DetailsCvComponent {
     stream: ({ params }) => this.cvService.getCvById(params.id)
   });
 
-  readonly cv = this.cvResource.value;
-
   deleteCv() {
-    const cv = this.cv();
-    if (!cv) return;
+    if (!this.cvResource.hasValue()) return;
+    const cv = this.cvResource.value();
 
     this.cvService.deleteCvById(cv.id).subscribe({
       next: () => {
